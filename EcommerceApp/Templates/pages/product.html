@@ -1,0 +1,68 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+Profile
+{% endblock title %}
+
+
+{% block body %}
+
+
+<div class="container mt-4">
+    
+    {% load crispy_forms_tags %}
+
+    {% if form %}
+    <div class="card p-4 mb-5">
+        <h3>Add New Product (Admin Only)</h3>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary">Upload Product</button>
+        </form>
+    </div>
+    <hr>
+    {% endif %}
+
+
+
+    <div class="row">
+        <h3 class="mb-3">All Products</h3>
+        
+        {% for i in data %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+           
+                {% if i.image %}
+                    <img src="{{ i.image.url }}" class="card-img-top" alt="{{ i.name }}">
+                {% else %}
+                <span>No photo uploaded</span>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title text-capitalize">{{ i.name }}</h5>
+                    <p class="card-text">{{ i.description }}</p>
+                    <h5>{{ i.price }}</h5>
+                    
+                  
+                    {% if request.user.user_type == 'customer' %}
+                      
+                        <a href="#" class="btn btn-success w-100">Order Now</a>
+                    {% endif %}
+                    
+                    
+                    {% if request.user.user_type == 'admin' %}
+                        <div class="d-flex gap-2">
+                            <a href="#" class="btn btn-warning btn-sm w-50">Edit</a>
+                            <a href="{% url 'delproduct' i.id %}" class="btn btn-danger btn-sm w-50">Delete</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock body %}

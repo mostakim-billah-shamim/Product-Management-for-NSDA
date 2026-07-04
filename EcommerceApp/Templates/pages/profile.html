@@ -1,0 +1,71 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+Profile
+{% endblock title %}
+
+
+{% block body %}
+
+<h1 class="text-center text-primary mt-5">Profile, {{request.user}}</h1>
+<h3 class="text-center text-primary mt-5">Update Your Profile:
+
+    {% if request.user.user_type == 'admin' %}
+    <a class="btn btn-info" href="{% url 'admin' %}">Update</a>
+    {% else %}
+    <a class="btn btn-info" href="{% url 'customer' %}">Update</a>
+
+    {% endif %}
+
+</h3>
+
+
+{% if request.user.user_type == 'admin' and data %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <span class="text-center text-primary">Store Information</span>
+
+
+    <div class="col">
+        <div class="card h-100">
+
+            <div class="card-body">
+                <h5 class="card-title"> Store Name: {{data.store_name}}</h5>
+                <h5 class="card-title">Address: {{data.address}}</h5>
+                <h5 class="card-title">Phone: {{data.phone}}</h5>
+                <p class="card-text"> Description: {{data.description}}</p>
+            </div>
+            <div class="card-footer">
+                <small class="text-body-secondary">Last updated {{data.time|timesince}} ago</small>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{% elif request.user.user_type == 'customer' and data %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <span class="text-center text-primary">Information</span>
+
+    <div class="col">
+        <div class="card h-100">
+
+            <div class="card-body">
+                <h5 class="card-title">Address: {{data.address}}</h5>
+                <h5 class="card-title">Phone: {{data.phone}}</h5>
+            </div>
+            <div class="card-footer">
+                <small class="text-body-secondary">Last updated {{data.time|timesince}} ago</small>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{% else %}
+<span class="text-center text-primary fw-bold">No Profile Created. Create now</span>
+{% endif %}
+{% endblock body %}
